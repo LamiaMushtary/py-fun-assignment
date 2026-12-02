@@ -1,291 +1,638 @@
-# Questions and Answers
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+## Assignment C2: Recursive Problem Solving
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+Recursion is not just a *"function calling itself"*, it is a way of thinking
+about a class of problems that can be split into simple "*base cases"* and
+remaining *"sub-problems"* that are *"self-similar"*.
 
-## 1. What is the *project scaffold*?
+A *"sub-problem"* is self-similar when it exactly looks the same as the
+original problem, just smaller (e.g. reduced by one element). At some point,
+the simple "*base case"* has been reached that yields a primitive solution.
 
-A **project scaffold** is the basic structure and set of files and directories created at the beginning of a software project. It provides an organized foundation for development.
+A recursive *solution function* exploiting self-similarity has two phases:
 
-A typical Python project scaffold may include:
+  1. *Reduction:* - slicing the problem (e.g. a list of numbers) into one
+        element (e.g. the first number) and a remaining *sub-problem*
+        (e.g. the list of remaining numbers).
 
-- `src/` – contains the application source code.
-- `tests/` – contains test files.
-- `docs/` – contains project documentation.
-- `requirements.txt` – lists the required Python dependencies.
-- `setup.py` – provides project packaging and installation configuration.
-- `Makefile` – defines commands for automating project tasks.
-- `README.md` – describes the project and explains how to use it.
+  1. *Recursion:* -  invoke the same function for the *sub-problem*
+        until the *sub-problem* has been reduced to the *base case*.
+        Return the solution for the *base case*.
 
-A well-organized scaffold makes a project easier to develop, test, maintain, and extend.
+  1. *Construction:* - results of recursive invocations are considered
+        as solutions of *sub-problems* and are combined with the element
+        that was isolated at the particular level of recursion.
 
-## 2. What is a software *build process*?
+While this approach is elegant from a thinking-about-problems and programming
+point of view, it has cost associated for using the
+[Callstack](https://en.wikipedia.org/wiki/Call_stack)
+using a data structure of an abstract data type
+[Stack](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
+for recursions.
 
-A **software build process** is a sequence of automated or manual steps that transforms source code and other project resources into a usable software product.
 
-It may include:
+### Steps
 
-- Installing dependencies.
-- Preparing the development environment.
-- Compiling or processing source code, if required.
-- Running automated tests.
-- Creating documentation.
-- Packaging the application for distribution.
+- [*Step 1:*](#1-create-new-local-branch-c2-recursion) Create new local Branch: `c2-recursion`
 
-The purpose is to ensure that the software is correctly prepared, tested, and ready to use or distribute.
+- [*Step 2:*](#2-simple-recursion-sum-numbers) Simple recursion: *sum* numbers
 
-## 3. When does the software *build process* start and when does it end?
+- [*Step 3:*](#3-fibonacci-numbers) Fibonacci numbers
 
-The build process starts when a build is triggered, for example, when a developer executes a build command, commits or pushes code to a repository, or starts a build through a Continuous Integration (CI) system.
+- [*Step 4:*](#4-permutation) Permutation
 
-It ends when all configured build steps have been completed.
+- [*Step 5:*](#5-powerset) Powerset
 
-- **Successful build:** The required steps finish without errors, and the expected output is generated.
-- **Failed build:** One or more steps fail, such as dependency installation, testing, or packaging.
+- [*Step 6:*](#6-find-matching-pairs) Find Matching Pairs
 
-The final result is either a successfully prepared software artifact or a report identifying the failure.
+- [*Step 7:*](#7-combinatorial-problem-of-finding-numbers) Combinatorial Problem of Finding Numbers
 
-## 4. What are the steps and what is the result of the software *build process*?
+- [*Step 8:*](#8-hard-problem-of-finding-numbers) Hard Problem of Finding Numbers
 
-A typical software build process consists of the following steps:
+- [*Step 9:*](#9-run-tests) Run Tests
 
-1. **Source code preparation:** Collect the source code and project files.
-2. **Dependency installation:** Install the external libraries and packages required by the project.
-3. **Code processing:** Compile or process the source code when necessary.
-4. **Testing:** Execute automated tests to check whether the software behaves as expected.
-5. **Documentation generation:** Generate or update the project documentation.
-6. **Packaging:** Prepare the application and its required files for distribution.
-7. **Build verification:** Check whether all required steps completed successfully.
+- [*Step 10:*](#10-final-test-and-sign-off) Final Test and sign-off
 
-**Result:** The build process produces a tested and prepared software artifact, such as a Python source distribution, a wheel package, or another deployable application. It can also generate documentation and test reports.
+- [*Step 11:*](#11-check-branch-into-your-remote-repository) Check Branch into your remote Repository
 
-Not every project requires all these steps. The exact process depends on the project's configuration.
+<!-- 
+Points: [2, 1, 2, 2, 2, 3, 2, +4 extra pts]
+ -->
 
-## 5. What is *make*?
+File [*src/recursion/recursion.py*](src/recursion) 
+has function stubs defined for each step. Use those functions and complete.
+Complete one function after another, run the driver code to validate
+and then the corresponding test from
+[*tests/recursion/test_recursion.py*](tests/recursion).
 
-**Make** is a build automation tool that executes commands defined in a file called `Makefile`.
 
-It helps developers automate repetitive tasks instead of typing multiple commands manually.
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+&nbsp;
+---
+### 1. Create new local Branch: `c2-recursion`
 
-For example, a Python project's `Makefile` may define targets such as:
+Create a new local branch: `c2-recursion` in the project and fill with files
+from the remote branch:
+[*https://github.com/sgra64/py-fun/tree/c2-recursion*](https://github.com/sgra64/py-fun/tree/c2-recursion).
 
-```makefile
-install:
-	pip install -r requirements.txt
+1. Inspect the remote branch to see what is in it (packages:
+    [*src/__init__.py*](src/__init__.py),
+    [*src/recursion*](src/recursion) and
+    [*tests/recursion*](tests/recursion)).
 
-run:
-	python main.py
+1. Think about where to branch-off the new local branch `c2-recursion`
+    such that it contains project files such as *Makefile*, *setup.py*
+    or *pytest.ini*.
 
-tests:
-	python -m pytest
+1. Fetch the remote branch: `c2-recursion` and merge into the local
+    branch `c2-recursion`.
 
-clean:
-	rm -rf build dist
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+&nbsp;
+---
+### 2. Simple recursion: *sum()* numbers
+
+Computing the *sum* of numbers is most often performed *iteratively* as a loop
+over given numbers and adding them in a result variable.
+
+Solving the problem *recursively* illustrates the concept of self-similarity
+and recursive problem solving.
+
+Use the following approach:
+
+  1. *Reduction:* - split the given list of numbers into a first element (first number)
+        and a list of remaining numbers (*sub-problem*). Remember the first element.
+
+  1. *Recursion:* - invoke *sum()* for the list of remaining numbers until the base case
+        has been reached: *sum( [ ] ) = 0* or *sum( [n] )=n*.
+
+  1. *Construction:* - add the remembered element to the value returned from the
+        recursive invocation of *sum()*.
+
+Complete: `sum(_numbers)` using this approach:
+
+```py
+def sum(self, _numbers) -> int:
+    # your code
+    return #...
 ```
 
-The commands can then be executed from the terminal:
+Remove comment from `run_choices` and run the program:
 
-```bash
-make install
-make run
-make tests
-make clean
+```py
+    run_choices = [
+        1,      # Challenge 1, Simple recursion: sum numbers
+        ...
+    ]
 ```
 
-Make checks the requested target and executes its associated commands. It can also use dependencies between targets to determine which tasks need to run first.
+Output:
 
-## 6. What is the purpose of file *requirements.txt*? How is it used?
+```
+n1.numbers: [9, 4, 8, 10, 2, 4, 8, 3, 14, 4, 8]
+sum(n1.numbers): 74
+```
 
-The `requirements.txt` file lists the external Python packages and their versions required by a project.
+Answer questions:
 
-It helps developers install the same dependencies and maintain a consistent development environment.
+  1. How many time is the *"first element"* stored?
+    How much memory is used for applying the function to a list of *n* numbers?
+
+  1. What is the run-time estimate for *sum()* given a list of *n* numbers?
+
+  1. How many *stack-frames* are used for a list of *n* numbers?
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+&nbsp;
+---
+### 3. *Fibonacci* numbers
+
+[*Fibonacci numbers*](https://en.wikipedia.org/wiki/Fibonacci_number) were first
+described in Indian mathematics as early as 200 BC in works by *Pingala* on
+enumerating possible patterns of Sanskrit poetry formed from syllables of two lengths.
+
+Italian mathematician *Leonardo of Pisa*, later known as
+[*Fibonacci*](https://en.wikipedia.org/wiki/Fibonacci),
+introduced the sequence to Western European mathematics in his 1202 book
+[*Liber Abaci*](https://en.wikipedia.org/wiki/Liber_Abaci).
+
+Numbers of the *Fibonacci sequence* are defined as: *fib(0): 0*, *fib(1): 1*, *...*
+and each following number is the sum of the two preceding numbers.
+
+Fibonacci numbers are widely found in *nature*, *science*, *social behaviors* of
+populations and *arts*, e.g. they form the basis of the
+[*Golden Ratio*](https://www.adobe.com/creativecloud/design/discover/golden-ratio.html),
+which is widely used in *painting* and *photography*, see also this
+[1:32min](https://www.youtube.com/watch?v=v6PTrc0z4w4) video.
+
+<img src="https://raw.githubusercontent.com/sgra64/py-fun/refs/heads/markup/img/fibonacci.jpg" alt="drawing" width="640"/>
+
+&nbsp;
+
+Complete functions `fib(n)` and `fib_gen(n)`.
+
+```py
+def fib(self, _n) -> int:
+    # return value of n-th Fibonacci number
+    return #...
+
+def fib_gen(self, _n):
+    # return a generator object that yields two lists, one with n and the
+    # other with corresponding fib(n)
+    yield #...
+```
+
+Remove comment from `run_choices` and run the program:
+
+```py
+    run_choices = [
+        1,      # Challenge 1, Simple recursion: sum numbers
+        2,      # Challenge 2, Fibonacci numbers
+        ...
+    ]
+```
+
+Output:
+
+```
+n:      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+fib(n): [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765]
+```
+
+Answer questions:
+
+  1. Explain the concept of a generator in Python.
+
+  1. Why can't `fib(60)` or `fib(90)` be computed recursively?
+
+  1. What is the more limiting constraint: memory use or needed run time?
+        ```py
+        n = 30
+        print(f'fib({n}): {n1.fib(n)}')
+        n = 60
+        print(f'fib({n}): {n1.fib(n)}')     # ??
+        n = 90
+        print(f'fib({n}): {n1.fib(n)}')     # ??
+        ```
+
+Understand the problem and use a technique called
+[memoization](https://stackoverflow.com/questions/7875380/recursive-fibonacci-memoization)
+to make the solution work for *n=60* and *n=90* - still recursively (!).
+
+Remove comments `#21` and `#22` from `run_choices` and run the program:
+
+Output:
+
+```
+fib(30): 832040
+fib(60): 1548008755920
+fib(90): 2880067194370816120
+```
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+&nbsp;
+---
+### 4. Permutation
+
+[Permutation](https://en.wikipedia.org/wiki/Permutation) is a list of all
+arrangements of elements.
 
 For example:
+```py
+perm([1, 2, 3]) -> [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
 
-```text
-pytest==8.3.3
-numpy==2.1.2
-requests>=2.31.0
+perm([]) -> [[]]
+perm([1]) -> [[1]]
+perm([1, 2]) -> [[1, 2], [2, 1]]
+perm([1, 2, 3]) -> [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+perm([1, 2, 3, 4]) -> [[1, 2, 3, 4], [1, 2, 4, 3], ... [4, 3, 1, 2], [4, 3, 2, 1]]
+```
+Find a pattern how numbers are arranged for `perm([1, 2])` and `perm([1, 2, 3])`
+and adapt it for `perm([1, 2, 3, 4])` to understand the algorithm.
+
+Writing non-recursive code for that algorithm can be difficult, but it fits
+well with the recursive sub-problen approach, which is elegant with the
+four steps:
+1. Return solutions for trivial cases: `[]`, `[1]`, `[1, 2]`.
+1. Split the problem by removing the first number `n1` from the list leaving `r` as
+    remaining list (sub-problem).
+1. Invoke `perm(r)` recursively on the remaining list.
+1. Combine the result returned from `perm(r)` by adding `n1` to each element.
+
+```py
+def perm(self, _numbers) -> list:
+    res=[]  # collect result
+    # code...
+    # 1. Return solutions for trivial cases: `[]`, `[1]`, `[1, 2]`.
+    # 2. Split the problem by removing the first number `n1` from the list
+    #    leaving `r` as remaining list (sub-problem).
+    # 3. Invoke `perm(r)` recursively on the remaining list.
+    # 4. Combine the result by adding `n1` to each returned element from `perm(r)`.
+    #
+    return res
+
+lst = [1, 2, 3]
+perm = n1.perm(lst)
+print(f'perm({lst}) -> {perm}')
+
+lst = [1, 2, 3, 4]
+perm = n1.perm(lst)
+print(f'perm({lst}) -> {perm}')
 ```
 
-To install the listed dependencies, execute:
+Remove comment `#3` from `run_choices` and run the program:
 
-```bash
-pip install -r requirements.txt
+Output:
+
+```
+perm([1, 2, 3]) -> [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+perm([1, 2, 3, 4]) -> [[1, 2, 3, 4], [1, 2, 4, 3], ... [4, 3, 1, 2], [4, 3, 2, 1]]
 ```
 
-Here:
+Answer questions:
 
-- `pip` is Python's package installer.
-- `-r` tells pip to read the requirements from a file.
-- `requirements.txt` contains the package names and optional version specifications.
+  - With a rising length of the input list, how does the number of permutations grow?
 
-This makes it easier for other developers or build systems to prepare the environment needed to run the project.
 
-## 7. What is a *Build Server*? What does it mean for *Python*?
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+&nbsp;
+---
+### 5. Powerset
 
-A **Build Server** is a computer or server that automatically builds, tests, and packages software projects.
+[Powerset](https://en.wikipedia.org/wiki/Powerset) is a list of all
+subsets of elements including the empty set.
 
-It is commonly used in Continuous Integration (CI) and Continuous Delivery (CD) workflows.
+For example:
+```py
+pset([1, 2, 3]) -> [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]
+```
+Undertstand the pattern and complete function `pset()`.
 
-For a Python project, a build server can:
+```py
+def pset(self, _numbers) -> list:
+    res=[]  # collect result
+    # code...
+    # 1. Return solutions for trivial cases: `[]`, `[1]`, `[1, 2]`.
+    # 2. Split the problem by removing the first number `n1` from the list
+    #    leaving `r` as remaining list (sub-problem).
+    # 3. Invoke `pset(r)` recursively on the remaining list.
+    # 4. Combine the result with the first element.
+    #
+    return res
 
-1. Retrieve the latest source code from a Git repository.
-2. Set up the required Python version and virtual environment.
-3. Install dependencies using `requirements.txt`.
-4. Run automated tests using tools such as `pytest` or `unittest`.
-5. Build Python packages using tools such as `build`.
-6. Generate documentation and store the resulting artifacts.
-
-Build servers help detect problems early and ensure that the project can be built in a clean environment, not only on the developer's computer.
-
-Examples of build and CI services include GitHub Actions, Jenkins, and GitLab CI/CD.
-
-## 8. What are *Nightly Builds*?
-
-**Nightly Builds** are automated software builds that are scheduled to run regularly, usually once every night.
-
-They use the latest available source code from the development repository.
-
-Nightly builds help developers:
-
-- Detect integration problems early.
-- Identify errors introduced by recent code changes.
-- Run automated tests regularly.
-- Monitor the stability of ongoing development.
-- Check whether the latest version can still be built successfully.
-
-Unlike a stable release, a nightly build may contain unfinished features or bugs. It is mainly intended for development and testing.
-
-## 9. What are the differences between *Scripts, Modules, Packages, and Libraries* in Python?
-
-These terms describe different ways of organizing and reusing Python code.
-
-### Script
-
-A **script** is a Python file that is generally executed directly to perform a task.
-
-Example:
-
-```python
-# hello.py
-
-print("Hello, World!")
+lst = [1, 2, 3]
+pset = n1.pset(lst)
+print(f'pset({lst}) -> {pset}')
 ```
 
-Run it using:
+Remove comment `#4` from `run_choices` and run the program:
 
-```bash
-python hello.py
+Output:
+
+```py
+pset([1, 2, 3]) -> [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]
 ```
 
-### Module
+Answer questions:
 
-A **module** is a Python file (`.py`) containing reusable code, such as functions, classes, or variables. It can be imported into another Python file.
+  - With a rising length of the input list, how does the size of the Powerset grow?
 
-Example:
 
-```python
-# calculator.py
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+&nbsp;
+---
+### 6. Find Matching Pairs
 
-def add(a, b):
-    return a + b
+Write three functions to `find` elements in a list.
+
+The first function to `find` elements that match a boolean `match_func`.
+
+A second function `find_adjacent` that finds all indexes of adjacent pairs
+of numbers.
+
+The third function `find_pairs` that finds all pairs of numbers (not necessarily
+adjacent) with the sum equal to `n`. For example, `n=12` can be combined from
+the input list with pairs: `[3, 9], [4, 8], [2, 10]`.
+
+```py
+def find(self, _numbers, match_func) -> list:
+    res = []    # code...
+    return res
+
+
+def find_adjacent(self, pair, _numbers) -> list:
+    res = []    # code...
+    return res
+
+
+def find_pairs(self, n, _numbers) -> list:
+    res = []    # code...
+    return res
+
+
+lst = [9, 4, 8, 10, 2, 4, 8, 3, 14, 4, 8]   # input list
+#
+div3 = n1.find(lst, match_func=lambda n : n % 3 == 0)
+print(f'find numbers divisible by 3: {div3}')
+#
+p = [4, 8]  # find all indexes of adjacent numbers [4, 8]
+adj = n1.find_adjacent(p, lst)
+print(f'find_adjacent({p}, list): {adj}')
+#
+n = 12  # find all pairs from the input list that add to n
+pairs = n1.find_pairs(n, lst)
+print(f'find_pairs({n}, list) -> {pairs}')
 ```
 
-Another file can import and use it:
+Remove comments `#5`, `#51` and  `#52` from `run_choices` and run the program:
 
-```python
-from calculator import add
+Output:
 
-print(add(2, 3))
+```
+find numbers divisible by 3: [9, 3]
+
+find_adjacent([4, 8], list): [1, 5, 9]
+
+find_pairs(12, list) -> [[3, 9], [4, 8], [2, 10]]
 ```
 
-### Package
+Answer questions:
 
-A **package** is a way of organizing related Python modules into a directory structure.
+  - With a rising length of the input list, how many steps are needed to
+    complete each function in the best and worst case and on average?
 
-A regular Python package commonly contains an `__init__.py` file.
+    | function         | answers     |
+    | ---------------- | ----------- |
+    | `find`           | best case: ______, worst case: ______, average: ______ steps.  |
+    | `find_adjacent`  | best case: ______, worst case: ______, average: ______ steps.  |
+    | `find_pairs`       | best case: ______, worst case: ______, average: ______ steps.  |
 
-Example:
 
-```text
-calculator/
-    __init__.py
-    addition.py
-    subtraction.py
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+&nbsp;
+---
+### 7. Combinatorial Problem of Finding Numbers
+
+`find_all_sums` is a function that returns any combination of numbers from the
+input list that add to `n`. For example, `n=14` can be combined from an
+input list: `[8, 10, 2, 14, 4]` by combinations: `[4, 8, 2], [4, 10], [14]`.
+
+A first approach to the problem is to understand the nature of possible
+combinations from the input list. If all those combinations could be
+generated, each could be tested whether their elements add to `n` and if,
+collect them for the final result.
+
+The order of numbers in solutions is not relevant (summation is commutative).
+Duplicate solutions with same numbers, but in different order need be to removed.
+
+```py
+def find_all_sums(self, n, _numbers) -> list:
+    res = []    # code...
+    return res
+
+
+lst = [8, 10, 2, 14, 4]     # input list
+n = 14
+all = n1.find_all_sums(n, lst)
+print(f'find_all_sums({n}, lst) -> {all}')
 ```
 
-Modules inside the package can be imported using:
-
-```python
-from calculator.addition import add
+Output:
+```py
+find_all_sums(14, lst) -> [[4, 8, 2], [4, 10], [14]]
 ```
 
-### Library
-
-A **library** is a collection of reusable code that provides functionality for other programs. It can contain multiple modules and packages.
-
-Examples include:
-
-- `NumPy` – numerical computing.
-- `Pandas` – data analysis and manipulation.
-- `Requests` – HTTP requests.
-
-Libraries allow developers to use existing functionality instead of implementing everything themselves.
-
-### Summary
-
-| Term | Meaning | Example |
-|---|---|---|
-| Script | A Python file executed to perform a task | `hello.py` |
-| Module | A Python file containing reusable code | `calculator.py` |
-| Package | A directory organizing related modules | `calculator/` |
-| Library | A collection of reusable modules and packages | NumPy |
-
-## 10. What is `__init__.py` used for?
-
-The `__init__.py` file is used to initialize a Python package and define what happens when the package is imported.
-
-It can be used to:
-
-- Mark a directory as a regular Python package.
-- Import selected classes and functions from package modules.
-- Define package-level variables.
-- Execute package initialization code.
-
-For example, consider this structure:
-
-```text
-calculator/
-    __init__.py
-    calculator.py
-    driver.py
+Test your solution with a larger input set:
+```py
+lst = [     # input list
+    260, 720, 225, 179, 101, 767, 167, 200, 157, 289,
+    318, 303, 153, 290, 201, 594, 457, 607, 592, 246,
+]
+n = 469
+all = n1.find_all_sums(n, lst)
+print(f'find_all_sums({n}, lst) -> {all}')
 ```
 
-The `calculator.py` file contains:
+Remove comments `#6`, and  `#61` from `run_choices` and run the program:
 
-```python
-class Calculator:
-    def add(self, a, b):
-        return a + b
+Output:
+
+```
+find_all_sums(469, lst) -> [[179, 290], [101, 167, 201]]
 ```
 
-The `__init__.py` file can contain:
+Answer questions:
 
-```python
-from .calculator import Calculator
+  - With a rising length of the input list, how does the number of possible
+    solutuions rise that must be tested?
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+&nbsp;
+---
+### 8. Hard Problem of Finding Numbers
+
+Larger data sets can no longer be solved *"brute force"* by exploring all possible
+2^n combinations.
+
+Find a solution using a recursive approach exploring a decision tree or
+with tabulation.
+
+```py
+lst = [     # input list
+    260, 720, 225, 179, 101, 767, 167, 200, 157, 289,
+    318, 303, 153, 290, 201, 594, 457, 607, 592, 246,
+    132, 135, 584, 432, 591, 204, 417, 405, 362, 658,
+    136, 751, 583, 536, 293, 493, 431, 780, 563, 703,
+    400, 618, 397, 320, 513, 708, 319, 317, 685, 347,
+    758, 439, 145, 378, 158, 384, 551, 110, 408, 648,
+    847, 498,  50,  19,     # 64 numbers
+]
+n = 469
+all = n1.find_all_sums(n, lst)
+for i, s in enumerate(all):
+    print(f' - {i+1:2}: sum({sum(s)}) -> {s}')
 ```
 
-Now another Python file can import the class directly from the package:
+Sort output by lenght of solution (use length as primary and numeric value
+of first element as secondary criteria).
 
-```python
-from calculator import Calculator
+Remove comment `#7` if you tackled the challenge and run the program:
 
-calc = Calculator()
-print(calc.add(2, 3))
+Output:
+
+```
+  1: sum(469) -> [290, 179]
+  2: sum(469) -> [19, 157, 293]
+  3: sum(469) -> [19, 246, 204]
+  4: sum(469) -> [19, 318, 132]
+  5: sum(469) -> [19, 400, 50]
+  6: sum(469) -> [50, 101, 318]
+  7: sum(469) -> [110, 201, 158]
+  8: sum(469) -> [136, 201, 132]
+  9: sum(469) -> [145, 167, 157]
+ 10: sum(469) -> [158, 179, 132]
+ 11: sum(469) -> [201, 101, 167]
+ 12: sum(469) -> [19, 101, 204, 145]
+ 13: sum(469) -> [19, 157, 135, 158]
+ 14: sum(469) -> [19, 179, 135, 136]
+ 15: sum(469) -> [19, 204, 136, 110]
+ 16: sum(469) -> [19, 290, 110, 50]
+ 17: sum(469) -> [19, 101, 167, 132, 50]
+ 18: sum(469) -> [19, 132, 158, 110, 50]
 ```
 
-Without this import in `__init__.py`, the class could instead be imported directly from its module:
 
-```python
-from calculator.calculator import Calculator
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+&nbsp;
+---
+### 9. Run Tests
+
+Once an expression seems to be working, run the correspondig test in the IDE.
+Fix your expression in the IDE when the test is failing. When working in the
+IDE, run tests selectively in the terminal:
+
+```sh
+# run the test for a) test_a_sum_numbers
+pytest -v \
+    tests/recursion/test_recursion.py::TestRecursion::test_a_sum_numbers
+
+# when test a) runs, add test b) test_b_fib
+pytest -v \
+    tests/recursion/test_recursion.py::TestRecursion::test_a_sum_numbers \
+    tests/recursion/test_recursion.py::TestRecursion::test_b_fib
+
+# add tests incrementally to the full set
+pytest -v \
+    tests/recursion/test_recursion.py::TestRecursion::test_a_sum_numbers \
+    tests/recursion/test_recursion.py::TestRecursion::test_b_fib \
+    tests/recursion/test_recursion.py::TestRecursion::test_b_fib_memo \
+    tests/recursion/test_recursion.py::TestRecursion::test_b_fib_gen \
+    tests/recursion/test_recursion.py::TestRecursion::test_c_perm \
+    tests/recursion/test_recursion.py::TestRecursion::test_d_pset \
+    tests/recursion/test_recursion.py::TestRecursion::test_e_find_matches \
+    tests/recursion/test_recursion.py::TestRecursion::test_f_find_adjacent \
+    tests/recursion/test_recursion.py::TestRecursion::test_g_find_pairs \
+    tests/recursion/test_recursion.py::TestRecursion::test_h_find_all_sums \
+    tests/recursion/test_recursion.py::TestRecursion::test_h_find_all_sums_XL \
+    tests/recursion/test_recursion.py::TestRecursion::test_h_find_all_sums_XXL
+
+# run all tests at the end
+make tests
 ```
 
-**Note:** Since Python 3.3, Python also supports namespace packages that do not require an `__init__.py` file. However, regular packages commonly use it to organize imports and package initialization.
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+&nbsp;
+---
+### 10. Final Test and sign-off
+
+Run all tests:
+
+```sh
+# run all tests (using the pytest framework)
+make tests
+
+# run tests using the pytest framework
+python -m pytest -v
+pytest -v
+
+# run tests using the unit-test framework
+python -m unittest
+```
+<!-- 
+For sign-off, change into `C_expressions` directory and copy commands into a terminal:
+
+```sh
+# Fetch test file from Gitlab and run tests for sign-off.
+# The sed-command removes comments from test cases.
+
+test_url=https://gitlab.bht-berlin.de/sgraupner/ds_cs4bd_2324/-/raw/main/C_expressions/test_expressions.py
+
+curl $test_url | \
+   sed -e 's/^#.*Test_case_/Test_case_/' | \
+   python
+```
+-->
+
+Result (pytest -v output):
+
+```
+pytest -v
+=============================================================================== test session starts
+platform win32 -- Python 3.12.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\svgr2\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Sven1\svgr2\workspaces\cs4bd\py-fun
+configfile: pytest.ini
+testpaths: tests/recursion
+collected 12 items
+
+tests/recursion/test_recursion.py::TestRecursion::test_a_sum_numbers        PASSED [  8%]
+tests/recursion/test_recursion.py::TestRecursion::test_b_fib                PASSED [ 16%]
+tests/recursion/test_recursion.py::TestRecursion::test_b_fib_gen            PASSED [ 25%]
+tests/recursion/test_recursion.py::TestRecursion::test_b_fib_memo           PASSED [ 33%]
+tests/recursion/test_recursion.py::TestRecursion::test_c_perm               PASSED [ 41%]
+tests/recursion/test_recursion.py::TestRecursion::test_d_pset               PASSED [ 50%]
+tests/recursion/test_recursion.py::TestRecursion::test_e_find_matches       PASSED [ 58%]
+tests/recursion/test_recursion.py::TestRecursion::test_f_find_adjacent      PASSED [ 66%]
+tests/recursion/test_recursion.py::TestRecursion::test_g_find_pairs         PASSED [ 75%]
+tests/recursion/test_recursion.py::TestRecursion::test_h_find_all_sums      PASSED [ 83%]
+tests/recursion/test_recursion.py::TestRecursion::test_h_find_all_sums_XL   PASSED [ 91%]
+tests/recursion/test_recursion.py::TestRecursion::test_h_find_all_sums_XXL  PASSED [100%]
+=============================================================================== 12 passed in 0.51s
+```
+
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+&nbsp;
+---
+### 11. Check Branch into your remote Repository
+
+Check branch `c2-recursion` into your remote repository.
