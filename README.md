@@ -1,212 +1,141 @@
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-## Assignment C1: Python Expressions & Unit Tests &nbsp
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+# Assignment C1: Python Expressions
 
-The assignment demonstrates Python's powerful *"one-liner"* expressions.
+## Overview
 
-### Steps
+This assignment demonstrates Python's one-line expressions using built-in functions, list slicing, list comprehensions, set comprehensions, and conditional expressions.
 
-- [*Step 1:*](#1-create-new-local-branch-c1-expressions) Create new local Branch: `c1-expressions`
+The implementation is contained in `src/expressions/expressions.py`. All expressions are initialized in the `Expressions` class constructor without defining additional custom functions.
 
-- [*Step 2:*](#2-run-code) Run Code
+## 1. Branch Setup
 
-- [*Step 3:*](#3-write-expressions) Write Expressions
+Created the local branch `c1-expressions` from the professor's updated `upstream/main` branch to retain the shared project infrastructure.
 
-- [*Step 4:*](#4-run-tests) Run Tests
+```bash
+git fetch upstream
+git switch -c c1-expressions upstream/main
+git merge upstream/c1-expressions --allow-unrelated-histories
+```
 
-- [*Step 5:*](#5-final-test-and-sign-off) Final Test and sign-off
+Resolved the merge conflicts in:
 
-- [*Step 6:*](#6-check-branch-into-your-remote-repository) Check Branch into your remote Repository
-<!-- 
-Points: [1, 2, 3, 0, 3, 1]
- -->
+- `README.md`
+- `src/__init__.py`
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+Kept the shared project infrastructure, including `Makefile`, `setup.py`, and `pytest.ini`.
 
-&nbsp;
----
-### 1. Create new local Branch: `c1-expressions`
+Removed the previous Calculator and Collection source code and tests, following the classroom implementation.
 
-Create a new local branch: `c1-expressions` in the project and fill with files
-from the remote branch:
-[*https://github.com/sgra64/py-fun/tree/c1-expressions*](https://github.com/sgra64/py-fun/tree/c1-expressions).
+## 2. Project Structure
 
-1. Inspect the remote branch to see what is in it (packages:
-    [*src/__init__.py*](src/__init__.py),
-    [*src/expressions*](src/expressions) and
-    [*tests/expressions*](tests/expressions)).
+```text
+py-fun/
+├── Makefile
+├── README.md
+├── main.py
+├── pytest.ini
+├── requirements.txt
+├── setup.py
+├── src/
+│   ├── __init__.py
+│   └── expressions/
+│       ├── __init__.py
+│       ├── driver.py
+│       └── expressions.py
+└── tests/
+    ├── __init__.py
+    └── expressions/
+        ├── __init__.py
+        └── test_expressions.py
+```
 
-1. Think about where to branch-off the new local branch `c1-expressions`
-    such that it contains project files such as *Makefile*, *setup.py*
-    or *pytest.ini*.
+## 3. Expression Implementation
 
-1. Fetch the remote branch: `c1-expressions` and merge into the local
-    branch `c1-expressions`.
+The default input list is:
 
+```python
+[4, 12, 3, 8, 17, 12, 1, 8, 7]
+```
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+The following expressions were implemented:
 
-&nbsp;
----
-### 2. Run Code
+| Task | Description | Expected result |
+|---|---|---|
+| a | Number of numbers | `9` |
+| b | First three numbers | `[4, 12, 3]` |
+| c | Last three numbers | `[1, 8, 7]` |
+| d | Last three numbers in reverse | `[7, 8, 1]` |
+| e | Odd numbers | `[3, 17, 1, 7]` |
+| f | Number of odd numbers | `4` |
+| g | Sum of odd numbers | `28` |
+| h | Remove duplicate numbers | `[4, 12, 3, 8, 17, 1, 7]` |
+| i | Number of duplicate occurrences | `2` |
+| j | Sorted, unique squared numbers | `[1, 9, 16, 49, 64, 144, 289]` |
+| k | Classify list by length | `ODD_LIST` |
 
-Run code in your IDE and in the terminal:
-```sh
+### Python concepts used
+
+- List slicing and reverse slicing
+- List comprehensions
+- `len()` and `sum()`
+- `enumerate()`
+- Set comprehensions
+- `sorted()`
+- Conditional expressions
+
+## 4. Running the Program
+
+Run the application from the project root:
+
+```bash
 make run
 ```
-```
-numbers: [4, 12, 3, 8, 17, 12, 1, 8, 7]
-#
-a) number of numbers: 9
-b) first three numbers: []
-c) last three numbers: []
-d) last three numbers reverse: []
-e) odd numbers: []
-f) number of odd numbers: 0
-g) sum of odd numbers: 0
-h) duplicate numbers removed: []
-i) number of duplicate numbers: 0
-j) ascending, de-dup (n^2) numbers: []
-k) length: NEITHER
-```
 
+This executes:
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-
-&nbsp;
----
-### 3. Write Expressions
-
-Complete expressions one after another in
-[*src/expressions/expressions.py*](src/expressions/expressions.py).
-Use only *"one-liner"* expressions.
-
-Python's [*built-in functions*](https://docs.python.org/3/library/functions.html)
-are allowed, but not own functions.
-
-```py
-class Expressions:
-
-    def __init__(self, _numbers=default_numbers):
-        # a) initialize with number of numbers: 9
-        self.a = len(self.numbers)  # one-line expressions
-
-        # b) initialize with the first three numbers: [4, 12, 3]
-        self.b = []                 # <-- write new one-line expression here
-```
-
-Once you completed an expression, run the code to see results are correct:
-
-```sh
-make run
-```
-```
+```bash
 python -m main
-
-numbers: [4, 12, 3, 8, 17, 12, 1, 8, 7]
-#
-a) number of numbers: 9
-b) first three numbers: [4, 12, 3]
 ```
 
+## 5. Running the Tests
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+Run the complete test suite:
 
-&nbsp;
----
-### 4. Run Tests
-
-Once an expression seems to be working, run the correspondig test in the IDE.
-Fix your expression in the IDE when the test is failing. When working in the
-IDE, run tests selectively in the terminal:
-
-```sh
-# run the test for a) test_a_number_of_numbers
-pytest -v \
-    tests/expressions/test_expressions.py::TestExpressions::test_a_number_of_numbers
-
-# when test a) runs, add test b) test_c_first_three_numbers
-pytest -v \
-    tests/expressions/test_expressions.py::TestExpressions::test_a_number_of_numbers \
-    tests/expressions/test_expressions.py::TestExpressions::test_b_first_three_numbers
-
-# add tests incrementally to the full set
-pytest -v \
-    tests/expressions/test_expressions.py::TestExpressions::test_a_number_of_numbers \
-    tests/expressions/test_expressions.py::TestExpressions::test_b_first_three_numbers \
-    tests/expressions/test_expressions.py::TestExpressions::test_c_first_three_numbers \
-    tests/expressions/test_expressions.py::TestExpressions::test_d_last_three_in_reverse \
-    tests/expressions/test_expressions.py::TestExpressions::test_e_odd_numbers \
-    tests/expressions/test_expressions.py::TestExpressions::test_f_number_of_odd_numbers \
-    tests/expressions/test_expressions.py::TestExpressions::test_g_sum_of_odd_numbers \
-    tests/expressions/test_expressions.py::TestExpressions::test_h_duplicates_removed \
-    tests/expressions/test_expressions.py::TestExpressions::test_i_number_of_duplicate_numbers \
-    tests/expressions/test_expressions.py::TestExpressions::test_j_ascending_squaredClass_no_duplicates \
-    tests/expressions/test_expressions.py::TestExpressions::test_k_classify_as_odd_even_empty
-
-# run all tests at the end
+```bash
 make tests
 ```
 
+Additional test commands:
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-
-&nbsp;
----
-### 5. Final Test and sign-off
-
-Run all tests:
-
-```sh
-# run all tests (using the pytest framework)
-make tests
-
-# run tests using the pytest framework
+```bash
 python -m pytest -v
 pytest -v
-
-# run tests using the unit-test framework
 python -m unittest
 ```
-<!-- 
-For sign-off, change into `C_expressions` directory and copy commands into a terminal:
 
-```sh
-# Fetch test file from Gitlab and run tests for sign-off.
-# The sed-command removes comments from test cases.
+## 6. Test Results
 
-test_url=https://gitlab.bht-berlin.de/sgraupner/ds_cs4bd_2324/-/raw/main/C_expressions/test_expressions.py
+**Status: All 11 Expressions tests passed.**
 
-curl $test_url | \
-   sed -e 's/^#.*Test_case_/Test_case_/' | \
-   python
-```
--->
+The following test cases were successfully executed:
 
-Result (pytest -v output):
+- `test_a_number_of_numbers`
+- `test_b_first_three_numbers`
+- `test_c_first_three_numbers`
+- `test_d_last_three_in_reverse`
+- `test_e_odd_numbers`
+- `test_f_number_of_odd_numbers`
+- `test_g_sum_of_odd_numbers`
+- `test_h_duplicates_removed`
+- `test_i_number_of_duplicate_numbers`
+- `test_j_ascending_squaredClass_no_duplicates`
+- `test_k_classify_as_odd_even_empty`
 
-```
-collected 11 items
+The program output was verified using `make run`, and the test suite passed using `make tests`.
 
-tests/expressions/test_expressions.py::TestExpressions::test_a_number_of_numbers PASSED [  9%]
-tests/expressions/test_expressions.py::TestExpressions::test_b_first_three_numbers PASSED [ 18%]
-tests/expressions/test_expressions.py::TestExpressions::test_c_first_three_numbers PASSED [ 27%]
-tests/expressions/test_expressions.py::TestExpressions::test_d_last_three_in_reverse PASSED [ 36%]
-tests/expressions/test_expressions.py::TestExpressions::test_e_odd_numbers PASSED [ 45%]
-tests/expressions/test_expressions.py::TestExpressions::test_f_number_of_odd_numbers PASSED [ 54%]
-tests/expressions/test_expressions.py::TestExpressions::test_g_sum_of_odd_numbers PASSED [ 63%]
-tests/expressions/test_expressions.py::TestExpressions::test_h_duplicates_removed PASSED [ 72%]
-tests/expressions/test_expressions.py::TestExpressions::test_i_number_of_duplicate_numbers PASSED [ 81%]
-tests/expressions/test_expressions.py::TestExpressions::test_j_ascending_squaredClass_no_duplicates PASSED [ 90%]
-tests/expressions/test_expressions.py::TestExpressions::test_k_classify_as_odd_even_empty PASSED [100%]
-============================= 11 passed in 0.06s ==============================
-```
+## 7. GitHub
 
+Branch: `c1-expressions`
 
-<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+Remote repository: [LamiaMushtary/py-fun-assignment](https://github.com/LamiaMushtary/py-fun-assignment)
 
-&nbsp;
----
-### 6. Check Branch into your remote Repository
-
-Check branch `c1-expressions` into your remote repository.
